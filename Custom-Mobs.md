@@ -25,5 +25,5 @@ Navigate to [RO/data/luafiles514/lua files/datainfo] Find the txt file named job
 Navigate to [RO/data/luafiles541/lua files/datainfo] Find the text file named npcidentity.lua and open it using a simple text editor. We are going to the next phase of adding a cowring. Scroll all the way down, notice that again the last entry doesnt end with , so we are going to add it again like we did in the previous file. Now add this line ["JT_COWRING"] = 2600  Close and save.
 ===Mob_db2===
 Now go to your rAthena folder and navigate to [rAthena/db] Find the file mob_db2.txt and open it. Above the line // rAthena Dev Team type the following, //my custom mobs press enter and add this line.
- 2600,COWRING,Cowring,Cowring,3,65,0,600,450,1,12,14,0,3,10,8,3,2,6,1,10,12,0,2,20,131,200,1456,456,5,519,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-Close and save. Congratulations, you just added your 1st custom mob. For more info refer to [http://rathena.org/wiki/Custom_Mobs this guide.]
+>  2600,COWRING,Cowring,Cowring,3,65,0,600,450,1,12,14,0,3,10,8,3,2,6,1,10,12,0,2,20,131,200,1456,456,5,519,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Close and save. Congratulations, you just added your 1st custom mob.
