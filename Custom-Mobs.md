@@ -3,25 +3,33 @@ You can have up to 10,000 mob IDs. This guide was written without testing on Git
 Well, its pretty easy if you do it correctly and go step by step without rushing.
 
 = Gettings Started =
-== Database Structure ==
+# Database Structure 
 Let's take a look at the structure of the entries in mob_db.conf:
 
 Note: If you're adding custom mobs, it's better to add them to mob_db2.conf
 
 <pre>
 {
-	// =================== Mandatory fields ===============================
+	// #### ### ## # ===== Mandatory fields =================
+
+
+
+
 	Id: ID                                (int)
 	SpriteName: "SPRITE_NAME"             (string)
 	Name: "Mob name"                      (string)
-	// =================== Optional fields ================================
+	// #### ### ## # ===== Optional fields ==================
+
+
+
+
 	Lv: level                             (int, defaults to 1)
 	Hp: health                            (int, defaults to 1)
 	Sp: mana                              (int, defaults to 0)
 	Exp: basic experience                 (int, defaults to 0)
 	JExp: job experience                  (int, defaults to 0)
 	AttackRange: attack range             (int, defaults to 1)
-	Attack: [attack1, attack2]            (int, defaults to 0)
+	Attack: [attack2](attack1,)            (int, defaults to 0)
 	Def: defence                          (int, defaults to 0)
 	Mdef: magic defence                   (int, defaults to 0)
 	Stats: {
@@ -213,8 +221,8 @@ Example:
 <pre>Poring_Card: 1000</pre>
 |}
 
-== Making it visible ==
-=== Server Side ===
+# Making it visible 
+## Server Side 
 If you've got a sprite and you're happy with it, then you can skip this part. If you would like to make your mob look like another mob, or even a player, then you need to take a look at {{git|db/mob_avail.txt|full}}
 
 For normal mobs, you can use the data that's already in the file as an example to work on:
@@ -259,7 +267,7 @@ They can also be found on {{git|db/const.txt}} file.
 <br>'''<u>Sex</u>''': 0 for female, 1 for male
 <br>'''<u>Hair</u>''': The mob hair style, goes from 1 to 23
 <br>'''<u>Hair_Color</u>''': The mob hair color. Goes from 0 to 8 or 10, but it depends on the server's palette files.
-<br>'''<u>Weapon</u>''':The ID of the Weapon you want. See [[Custom_weapons|Custom Weapons]] for it. Also read at the end of the pre if you cant find the headgear you want. 
+<br>'''<u>Weapon</u>''':The ID of the Weapon you want. See [Weapons]([Custom_weapons|Custom)] for it. Also read at the end of the pre if you cant find the headgear you want. 
 <br>'''<u>Shield</u>''': Same as above
 <br>'''<u>Head_Top</u>''': Same as above
 <br>'''<u>Head_Middle</u>''': Same as above
@@ -277,49 +285,52 @@ They can also be found on {{git|db/const.txt}} file.
 <br>'''<u>Dye_Color</u>''': Same as hair color. It goes from 0 to 77
 
 
-=== Client Side ===
-For your mob to exist in the client, you need to add it to a few [[Lua]] files.
-==== datainfo/npcidentity.lua ====
+## Client Side 
+For your mob to exist in the client, you need to add it to a few [files.
+### datainfo/npcidentity.lua 
+
+
 Example at the end of the file:<br />
- 	["JT_4_F_TAEKWON"] = 644,
- 	["JT_4_F_SWORDMAN"] = 645,
+ 	["JT_4_F_TAEKWON"]([Lua]]) = 644,
+ 	[= 645,
  	-- Custom Mobs
- 	["JT_JACOB"] = 2500,
- 	["JT_AQUARING"] = 2600
+ 	["JT_JACOB"]("JT_4_F_SWORDMAN"]) = 2500,
+ 	[= 2600
  }
-The number after the = sign denotes the mob's database ID number. Other sprites in this file have their view ID e.g. [[Adding_a_Script#Client_Side|NPC sprite number]].
+The number after the = sign denotes the mob's database ID number. Other sprites in this file have their view ID e.g. [[Adding_a_Script#Client_Side|NPC sprite number]("JT_AQUARING"])].
 
-==== datainfo/jobname.lua ====
+### datainfo/jobname.lua 
+
+
 Example at the end of the file:<br />
- 	[jobtbl.JT_GIBBET] = "GIBBET",
- 	[jobtbl.JT_DULLAHAN] = "DULLAHAN",
- 	[jobtbl.JT_LOLI_RURI] = "LOLI_RURI",
- 	[jobtbl.JT_DISGUISE] = "DISGUISE",
+ 	[= "GIBBET",
+ 	[jobtbl.JT_DULLAHAN](jobtbl.JT_GIBBET]) = "DULLAHAN",
+ 	[= "LOLI_RURI",
+ 	[jobtbl.JT_DISGUISE](jobtbl.JT_LOLI_RURI]) = "DISGUISE",
  	-- Custom Mobs
- 	[jobtbl.JT_JACOB] = "jacobmob",
- 	[jobtbl.JT_AQUARING] = "aquaring"
+ 	[= "jacobmob",
+ 	[jobtbl.JT_AQUARING](jobtbl.JT_JACOB]) = "aquaring"
  }
-In this file, the value after the = sign is the name of the actual sprite in your data folder/[[GRF]]
+In this file, the value after the = sign is the name of the actual sprite in your data folder/[
 
-
-== Your mob in other files ==
-=== Dead Branch ===
+# Your mob in other files 
+## Dead Branch 
 Adding your mob to {{git|db/pre-re/mob_branch.txt}} or {{git|db/re/mob_branch.txt}} will allow Dead Branches to summon it.
 
-=== Bloody Branch ===
+## Bloody Branch 
 Adding your mob to {{git|db/pre-re/mob_boss.txt}} or {{git|db/re/mob_boss.txt}} will allow Bloody Branches to summon it.
 
-=== Poring Box ===
+## Poring Box 
 Adding your mob to {{git|db/pre-re/mob_poring.txt}} or {{git|db/re/mob_poring.txt}} will make your mob spawnable via the Poring Box.
 
-=== Monster Racial Groups ===
-Adding your mob to {{git|db/pre-re/mob_race2_db.txt}} or {{git|db/re/mob_race2_db.txt}} will add your mob to a [[Racial_Group|Racial Group]]. Guardians, Goblins and other mobs are members of particular Racial Groups.
+## Monster Racial Groups 
+Adding your mob to {{git|db/pre-re/mob_race2_db.txt}} or {{git|db/re/mob_race2_db.txt}} will add your mob to a [[Racial_Group|Racial Group]([GRF]])]. Guardians, Goblins and other mobs are members of particular Racial Groups.
 
-=== Red Pouch of Surprise ===
+## Red Pouch of Surprise 
 Adding your mob to {{git|db/mob_pouch.txt}} will make your mob spawnable via the Red Pouch of Surprise.
 
 
-== Spawn Points ==
+# Spawn Points 
 Let's look at the syntax of a mob spawn point:
 
 <pre>
@@ -346,7 +357,7 @@ Only the things between <> are changed. Do not remove or change monster after th
 <br>'''<u>size</u>''': Optional. Size can be 0 (medium), 1 (small), or 2 (big).
 <br>'''<u>ai</u>''': Optional. AI can be 0 (default), 1 (attack/friendly), 2 (sphere), 3 (flora), or 4 (zanzou).
 
-== Adding Skills ==
+# Adding Skills 
 
 Lets look at the syntax of a mob skill:
 
@@ -457,7 +468,7 @@ etc
 
 For more info, go to your {{git|db/const.txt}} file.
 
-== Making it talk! ==
+# Making it talk! 
 Another add, suggested by chronocrosser_x and Fenrir Soarblade:
 
 Well, I believe you have seen some mobs on your server talking when certain things happens. I never saw them again talking, dont know why but they used to talk. I believe they still do it.
@@ -495,6 +506,5 @@ Well, lets see step by step =3!:
 
 I never messed with this, but i think its ok =3! Also for those spaces other than the messages spaces, use TAB, not the Space Bar for it ._.!
 
-[[Category:Database]]
-[[Category:Data]]
+[[[Category:Data]([Category:Database]])]
 [[Category:Customization]]
