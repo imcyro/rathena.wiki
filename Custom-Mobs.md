@@ -1,17 +1,15 @@
 ==Custom mobs==
-[[File:Placeholder|video|right|300px]]
 
-Here I'll tell you how to add custom mobs for your server.
 
 ==Whats needed==
 Before you can start implementing custom mobs you need a few things, listed below.
-*Custom mob .act and .spr files
-*Shinsdiffpatcher
-*Datainfo containing lua files
-*Jobname.lua
-*Npcidentity.lua
-*Mob_db2
-*Increased mob database
+Custom mob .act and .spr files
+diffpatcher
+Datainfo containing lua files
+Jobname.lua
+Npcidentity.lua
+Mob_db2
+Increased mob database
 ===Custom mob .act and .spr files===
 You can get these all over the internet but for your convenience i'll add my own library for download with svn. Create a new folder named custommobcollection. Rightclick the folder and select SVN Checkout. [http://customizing.googlecode.com/svn/trunk/ Click on this link] and  copy it into your svn checkout window. You will now download my library, be sure to update once a week to get moe custom mobs.
 
