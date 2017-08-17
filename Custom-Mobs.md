@@ -1,7 +1,6 @@
 Custom mobs
 -----------
 
-Here I'll tell you how to add custom mobs for your server.
 
 Whats needed
 ------------
@@ -42,8 +41,4 @@ Now go to your rAthena folder and navigate to \[rAthena/db\] Find the file mob\_
 
 `2600,COWRING,Cowring,Cowring,3,65,0,600,450,1,12,14,0,3,10,8,3,2,6,1,10,12,0,2,20,131,200,1456,456,5,519,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0`
 
-Close and save. Congratulations, you just added your 1st custom mob. For more info refer to [this guide.]
-
-  [Click on this link]: http://customizing.googlecode.com/svn/trunk/
-  [downloaded the translated lub]: http://subversion.assembla.com/svn/ClientSide/Lua_Project/lubs/2012-04-10%20Lub+src%20Files%20%5bTranslated%5d.rar
-  [this guide.]: http://rathena.org/wiki/Custom_Mobs
+Close and save. Congratulations, you just added your 1st custom mob. 
