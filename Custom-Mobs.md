@@ -1,9 +1,9 @@
-= Intro =
+#Intro
 You can have up to 10,000 mob IDs. This guide was written without testing on Git; use at your own discretion.
 Well, its pretty easy if you do it correctly and go step by step without rushing.
 
-= Gettings Started =
-# Database Structure 
+##Gettings Started 
+###Database Structure 
 Let's take a look at the structure of the entries in mob_db.conf:
 
 Note: If you're adding custom mobs, it's better to add them to mob_db2.conf
