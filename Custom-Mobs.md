@@ -1,5 +1,5 @@
 # Intro
-You can have up to 10,000 mob IDs. This guide was written without testing on Git; use at your own discretion.
+You can have up to 10,000 mob IDs.
 Well, its pretty easy if you do it correctly and go step by step without rushing.
 
 ## Gettings Started 
