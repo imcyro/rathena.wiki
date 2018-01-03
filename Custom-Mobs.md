@@ -252,4 +252,61 @@ is an on-touch NPC, the player who triggers the script must be within
 **<u>ai</u>**: Optional. AI can be 0 (default), 1 (attack/friendly), 2
 (sphere), 3 (flora), or 4 (zanzou).
   
+Adding Skills
+-------------
 
+Lets look at the syntax of a mob skill:
+
+    MOB_ID, a unused dummy character sequence (for information only), STATE, SKILL_ID, SKILL_LV,
+    rate (10000 = 100%), casttime, delay, cancelable, a target, a condition type, a condition value,
+    a value 1, a value 2, a value 3, a value 4, a value 5, emotion
+
+  
+''''' NOTE: I had to cut the mob\_avail structure so it could fit. It's
+a whole line, not 3 lines. '''''
+
+  
+**<u>MOD\_ID</u>**: your mob ID.  
+**<u>an unused.. etc etc</u>**: you can put any text here you want, its
+just for information and to know what does this do.\* tip tip\*You will
+see inside this file things like Poring@TF\_POISON. Well, you could use
+this too. It would tell you: mob\_name@DB\_Skill\_Name. \*tip tip\*  
+**<u>state</u>**: this is the state that the mob must accomplish before
+being able to use this skill. The states are:
+
+    any, idle (in standby), walk (in movement), attack, dead (on killed), loot, chase (following target),
+    counterattack.
+
+  
+**<u>SKILL\_ID</u>**: The ID of the skill goes here. To look for one, go
+to your db folder and open the skill\_db.txt file. You will see a lot of
+lines like this one:
+
+    2,0,0,0,0,0,10,0,no,0,0,0,weapon,0 //SM_SWORD#Œ•C—û#
+
+And the syntax is:
+
+    id,range,hit,inf,pl,nk,max,list_num,castcancel,cast_defence_rate,inf2,maxcount,skill_type,blow_count
+
+so, the ID of the SM\_SWORD, which is the Swordman's Sword Mastery by
+the way, is 2:
+
+    '''2''',0,0,0,0,0,10,0,no,0,0,0,weapon,0 //SM_SWORD#Œ•C—û#
+
+  
+**<u>SKILL\_LV</u>**: You can put the skill level as high as you want.
+Though, 100 is usually as far as most skills go.  
+**<u>rate</u>**: How frequent will the mob use the skill.  
+**<u>casttime</u>**: Skill's cast time.  
+**<u>delay</u>**: How much time must pass before the skill can be used
+again, in milliseconds.  
+**<u>cancelable</u>**: if the skill cast can be interrupted. Set it
+either **yes** or **no**.  
+**<u>a target</u>**: the target of the skill. It can be:
+
+    target (player), self (the mob itself), friend (slaves)
+
+  
+**<u>a condition type</u>**:a condition that also must be fulfilled
+before the mob is able to use this skill. There are two kinds of
+conditions:
