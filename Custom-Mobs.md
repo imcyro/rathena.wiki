@@ -371,4 +371,4 @@ emotion IDs are:
     e_ic 5
     etc
 
-For more info, go to your file. {{git|db/const.txt}} file
+For more info, go to your file. git|db/const.txt file
