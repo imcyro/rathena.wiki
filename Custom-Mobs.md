@@ -310,3 +310,65 @@ either **yes** or **no**.
 **<u>a condition type</u>**:a condition that also must be fulfilled
 before the mob is able to use this skill. There are two kinds of
 conditions:
+1. Mob Condition:
+
+    //conditions: (condition type) (value which specifies a condition value)
+    // always            unconditional
+    // myhpltmaxrate     when the mob's hp drops to a certain %
+    // mystatuson        If the mob has any abnormalities in status (condition value),
+    // mystatusoff       If the mob has ended any abnormalities in status (condition value),
+    // friendhpltmaxrate when the mobs' friend's hp drops to a certain %
+    // friendstatuson    If the friend has any abnormalities in status (condition value),
+    // friendstatusoff   If the friend has ended any abnormalities in status (condition value),
+    // attackpcgt        Attack PC becomes more than the  number of specification
+    // attackpcge        Attack PC becomes equal or more than the number of specification.
+    // slavelt           when the number of slaves is lower than the original number of specification.
+    // slavele           when the number of slaves is lower or equal than the original number of specification.
+    // closedattacked    when melee attacked (close range attack)
+    // longrangeattacked when long ranged attacked (like bows and far range weapons)
+    // skillused         when a skill is used on the mob
+    // casttargeted      when a target is in cast range.
+    // rudeattacked      when a target is rude attacked
+    // hiding            when a target is hidden *not implemented yet*
+
+2. Target Conditions
+
+    // The character's state which can be specified to be a condition value
+    // by the statuson/statusoff system
+    //
+    // anybad      any type of state change
+    // stone       condition of being in stone state
+    // freeze      condition of being in frozen state
+    // stan        condition of being in stunned state
+    // sleep       condition of being in sleep state
+    // poison      condition of being in poisoned state
+    // curse       condition of being in cursed state
+    // silence     condition of being in silenced state
+    // confusion   condition of being in confusion state
+    // blind       condition of being in blind state
+    // hiding      condition of being in hidden state
+    // sight       condition of being in unhidden state
+
+You can use only ONE of these conditions.
+
+  
+**<u>value1,value2,value3,value4,value5</u>**: Basically they're only
+the same but, when you want your mob using the same condition to trigger
+the skill, but in different times, in case of the myhpltmaxrate when the
+hp is being decreased, you can set them in a decreasing order, like:
+
+    80,60,40,20,10
+
+  
+**<u>emotion</u>**: Lets your mob use an emotion, at random times. The
+emotion IDs are:
+
+    e_gasp 0
+    e_what 1
+    e_ho 2
+    e_lv 3
+    e_swt 4
+    e_ic 5
+    etc
+
+For more info, go to your file.
