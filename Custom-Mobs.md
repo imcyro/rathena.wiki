@@ -138,4 +138,96 @@ They can also be found on {{git|db/const.txt}} file.
 </pre>
 
 <br>'''<u>Dye_Color</u>''': Same as hair color. It goes from 0 to 77
+### Client Side
+
+For your mob to exist in the client, you need to add it to a few [Lua]
+files.
+
+#### datainfo/npcidentity.lua
+
+Example at the end of the file:  
+\["JT\_4\_F\_TAEKWON"\] = 644,
+
+`   ["JT_4_F_SWORDMAN"] = 645,`  
+`   -- Custom Mobs`  
+`   ["JT_JACOB"] = 2500,`  
+`   ["JT_AQUARING"] = 2600`  
+`}`
+
+The number after the = sign denotes the mob's database ID number. Other
+sprites in this file have their view ID e.g. [NPC sprite number].
+
+#### datainfo/jobname.lua
+
+Example at the end of the file:  
+\[jobtbl.JT\_GIBBET\] = "GIBBET",
+
+`   [jobtbl.JT_DULLAHAN] = "DULLAHAN",`  
+`   [jobtbl.JT_LOLI_RURI] = "LOLI_RURI",`  
+`   [jobtbl.JT_DISGUISE] = "DISGUISE",`  
+`   -- Custom Mobs`  
+`   [jobtbl.JT_JACOB] = "jacobmob",`  
+`   [jobtbl.JT_AQUARING] = "aquaring"`  
+`}`
+
+In this file, the value after the = sign is the name of the actual
+sprite in your data folder/[GRF]
+
+Your mob in other files
+-----------------------
+
+### Dead Branch
+
+Adding your mob to or will allow Dead Branches to summon it.
+
+### Bloody Branch
+
+Adding your mob to or will allow Bloody Branches to summon it.
+
+### Poring Box
+
+Adding your mob to or will make your mob spawnable via the Poring Box.
+
+### Monster Racial Groups
+
+Adding your mob to or will add your mob to a [Racial Group]. Guardians,
+Goblins and other mobs are members of particular Racial Groups.
+
+### Red Pouch of Surprise
+
+Adding your mob to will make your mob spawnable via the Red Pouch of
+Surprise.
+
+Spawn Points
+------------
+
+Let's look at the syntax of a mob spawn point:
+
+    <map name>,<x1>,<y1>,<x2>,<y2>%TAB%monster%TAB%<monster name>%TAB%<mob id>,<amount>,<delay1>,<delay2>,<event>{,<mob size>,<mob ai>}
+
+Only the things between &lt;&gt; are changed. Do not remove or change
+monster after the coordinates, because that's what tells the server that
+this line is a monster spawn script.
+
+  
+**<u>map name</u>**: Name of the map. Use /where along with the
+following coordinates  
+**<u>x1</u>**: X axis coordinates. It start from the left side of the
+map, and the higher it gets, the more it gets closer to the right side
+of the map.  
+**<u>y1</u>**: Y axis coordinates. It start from the bottom, and the
+higher it gets, the more it gets closer to the top of the map.  
+**<u>x2</u>**: X axis coordinates. It start from the left side of the
+map, and the higher it gets, the more it gets closer to the right side
+of the map.  
+**<u>y2</u>**: Y axis coordinates. It start from the bottom, and the
+higher it gets, the more it gets closer to the top of the map.  
+These 4 coordinates will make a spawn area where the mob will spawn,
+however it won't limit its movement, so lets say you put 120,150 on the
+first pair, and 130,160 pair- That's a 10x10 cell
+
+  [Lua]: Lua "wikilink"
+  [NPC sprite number]: Adding_a_Script#Client_Side "wikilink"
+  [GRF]: GRF "wikilink"
+  [Racial Group]: Racial_Group "wikilink"
 
