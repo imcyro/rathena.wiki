@@ -372,3 +372,56 @@ emotion IDs are:
     etc
 
 For more info, go to your file. git|db/const.txt file
+Making it talk!
+---------------
+
+Another add, suggested by chronocrosser\_x and Fenrir Soarblade:
+
+Well, I believe you have seen some mobs on your server talking when
+certain things happens. I never saw them again talking, dont know why
+but they used to talk. I believe they still do it.
+
+Ok, go to your Data folder. If you look in the files, you should find a
+file called monstertalktable. If there isnt, we will create one with
+Wordpad =3!. If there is, open it with Wordpad, not Notepad.
+
+Once there, we will copy and paste this:
+
+    <nowiki><?xml version="1.0" encoding="euc-kr" ?>   
+
+    <enemy_monster_talk_table>   
+
+    <mob_db_name_here> 
+      <discovery></discovery>
+      <attack></attack>
+      <hp50></hp50>
+      <hp25></hp25>
+      <kill></kill>
+      <dead></dead>
+    </mob_db_name_here> 
+    </enemy_monster_talk_table></nowiki>
+
+Well, lets see step by step =3!:
+
+  
+**<u><enemy_monster_talk_table></u>**: This is the start of the monster
+talk table. Leave it as it is =3!  
+**<u><mob_db_name_here></u>**: The mob\_db.txt first name you see, after
+the ID, goes here =3! Its used to identify the mob  
+**<u><discovery>%TAB%Text Here%TAB%</discovery></u>**: This is an event,
+same as the one below. When a monster see you, this one will be
+displayed =3!  
+**<u><attack>%TAB%Text Here%TAB%</attack></u>**: When a monster attacks
+you, this one will be displayed O\_O!  
+**<u><hp50>%TAB%Text Here%TAB%</hp50></u>**: When a monster's hp is at
+50%, this one will be displayed o..o!  
+**<u><hp25>%TAB%Text Here%TAB%</hp25></u>**: When a monster's hp is at
+25%, this one will be displayed x,x  
+**<u><kill>%TAB%Text Here%TAB%</kill></u>**: When a monster kills a
+character/player, this one will be displayed T~T!  
+**<u><dead>%TAB%Text Here%TAB%</dead></u>**: When a monster dies by
+player hand, this one will be displayed ^\_\_^!  
+**<u></mob_db_name_here></u>**: The same name of the mob\_db.txt, the
+one after the ID.  
+**<u></enemy_monster_talk_table></u>**: Keep it like this.
+
