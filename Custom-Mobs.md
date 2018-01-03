@@ -225,6 +225,31 @@ higher it gets, the more it gets closer to the top of the map.
 These 4 coordinates will make a spawn area where the mob will spawn,
 however it won't limit its movement, so lets say you put 120,150 on the
 first pair, and 130,160 pair- That's a 10x10 cell area where the mob will spawn randomly.
-
+If you want the mob to spawn at a random point, use 0 for all the
+coordinates.  
+**<u>monster name</u>**: The name of the mob you want to be shown (using
+--ja-- in place of a name will display the "Japanese Name" from your
+database).  
+You can specify a custom level to use for the mob different from the one
+of the database by adjoining the level after the name with a comma. eg:
+"Poring,50" for a name will spawn a monster with name Poring and level
+50.  
+**<u>mob id</u>**: The ID of your mob.  
+**<u>amount</u>**: How many mobs you want to be spawned.  
+**<u>delay1</u>**: Minimum amount of time before a monster respawns.  
+**<u>delay2</u>**: Maximum amount of time before a monster respawns.  
+delay1 and delay2 are used to define the time it takes for a monster to
+respawn; in milliseconds. Normal mobs usually have 0 (Instant Respawn),
+while MVPs have 7200000 (2 hours). If delay2 is greater than delay 1,
+the mob won't respawn until the map server restarts.  
+**<u>event</u>**: Script event to be executed when the mob is killed.
+The event must be in the form "NPCName::OnEventName" to execute, and the
+event name label should start with "On". As with all events, if the NPC
+is an on-touch NPC, the player who triggers the script must be within
+'trigger' range for the event to work.  
+**<u>size</u>**: Optional. Size can be 0 (medium), 1 (small), or 2
+(big).  
+**<u>ai</u>**: Optional. AI can be 0 (default), 1 (attack/friendly), 2
+(sphere), 3 (flora), or 4 (zanzou).
   
 
