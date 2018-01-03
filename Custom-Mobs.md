@@ -224,10 +224,7 @@ of the map.
 higher it gets, the more it gets closer to the top of the map.  
 These 4 coordinates will make a spawn area where the mob will spawn,
 however it won't limit its movement, so lets say you put 120,150 on the
-first pair, and 130,160 pair- That's a 10x10 cell
+first pair, and 130,160 pair- That's a 10x10 cell area where the mob will spawn randomly.
 
-  [Lua]: Lua "wikilink"
-  [NPC sprite number]: Adding_a_Script#Client_Side "wikilink"
-  [GRF]: GRF "wikilink"
-  [Racial Group]: Racial_Group "wikilink"
+  
 
